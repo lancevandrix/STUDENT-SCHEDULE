@@ -973,6 +973,15 @@ function escapeText(value){
  });
 }
 
+ function fmtTime(t){
+ if(!t||t.indexOf(":")<0)return t||"";
+ const p=t.split(":");
+ let h=parseInt(p[0],10);
+ const ap=h>=12?"PM":"AM";
+ h=h%12||12;
+ return h+":"+p[1]+" "+ap;
+ }
+ 
 function today(){
  const d=new Date();
  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
